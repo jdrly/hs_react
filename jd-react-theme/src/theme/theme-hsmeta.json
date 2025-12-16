@@ -1,0 +1,8 @@
+{
+  "uid": "theme",
+  "type": "theme",
+  "config": {
+    "themePath": "jd-react-theme",
+    "secretNames": []
+  }
+}

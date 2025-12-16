@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+@plugin "tailwind-clamp";
+
+/* Source paths for Tailwind to scan for classes */
+@source "../../components";
+@source "../../templates";
+
+@theme inline {
+    /* Unsets all default color variables */
+    --color-*: initial;
+}

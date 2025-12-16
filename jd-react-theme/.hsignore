@@ -1,0 +1,2 @@
+# Exclude source CSS files - only upload compiled CSS
+src/theme/jd-react-theme/assets/css/input.css

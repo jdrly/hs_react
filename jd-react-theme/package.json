@@ -1,0 +1,26 @@
+{
+    "name": "jd-react-theme",
+    "description": "Jan's React Theme",
+    "devDependencies": {
+        "@hubspot/prettier-plugin-hubl": "latest",
+        "@tailwindcss/cli": "^4.1.18",
+        "concurrently": "^9.2.1",
+        "eslint": "^8.24.0",
+        "eslint-config-prettier": "^8.5.0",
+        "eslint-plugin-react": "^7.31.10",
+        "prettier": "^2.7.1",
+        "tailwind-clamp": "^4.1.2",
+        "tailwindcss": "^4.1.18"
+    },
+    "scripts": {
+        "build:css": "npx tailwindcss -i ./src/theme/jd-react-theme/assets/css/input.css -o ./src/theme/jd-react-theme/assets/css/theme.css --minify",
+        "watch:css": "npx tailwindcss -i ./src/theme/jd-react-theme/assets/css/input.css -o ./src/theme/jd-react-theme/assets/css/theme.css --watch",
+        "start:hs": "cd src/theme/jd-react-theme && npm start",
+        "start": "concurrently \"npm run watch:css\" \"npm run start:hs\"",
+        "prettier": "prettier . --check",
+        "deploy": "npm run build:css && hs project upload"
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    }
+}
