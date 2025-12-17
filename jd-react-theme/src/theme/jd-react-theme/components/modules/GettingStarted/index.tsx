@@ -1,5 +1,6 @@
 import { ModuleFields, TextField, RichTextField, ImageField } from '@hubspot/cms-components/fields';
 import { RichText } from '@hubspot/cms-components';
+import PropTypes from 'prop-types';
 import logo from '../../../assets/sprocket.svg';
 import '../../../utils/initDevStyles';
 
@@ -9,7 +10,7 @@ export function Component({ fieldValues, hublParameters }) {
 
     return (
         <div
-            className="mx-auto clamp-[py,5,40]"
+            className="mx-auto"
             style={{
                 backgroundColor: brandColors?.color,
                 opacity: brandColors?.opacity,
@@ -26,14 +27,37 @@ export function Component({ fieldValues, hublParameters }) {
     );
 }
 
+Component.propTypes = {
+    fieldValues: PropTypes.shape({
+        logo: PropTypes.shape({
+            src: PropTypes.string,
+            alt: PropTypes.string,
+            width: PropTypes.number,
+            height: PropTypes.number,
+        }),
+        headline: PropTypes.string,
+        gettingStarted: PropTypes.string,
+    }).isRequired,
+    hublParameters: PropTypes.shape({
+        brandColors: PropTypes.shape({
+            color: PropTypes.string,
+            opacity: PropTypes.number,
+        }),
+    }),
+};
+
+Component.defaultProps = {
+    hublParameters: {},
+};
+
 const richTextFieldDefaultValue = `
-  <div>
+<div>
     <div>
-      <span>
-        Deploy to your theme by running <pre>npm run deploy</pre> from the root directory
-      </span>
-      </div>
-  </div>
+        <span>
+            Deploy to your theme by running <pre>npm run deploy</pre> from the root directory
+        </span>
+    </div>
+</div>
 `;
 
 export const fields = (
